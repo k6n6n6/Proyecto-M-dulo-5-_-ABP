@@ -1,0 +1,28 @@
+<mxfile host="65bd71144e">
+    <diagram id="eqsMwYasiZ_kenun2aqK" name="Page-1">
+        <mxGraphModel dx="1456" dy="801" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="moneda" value="MONEDA&#xa;---------------------------&#xa;PK currency_id INT&#xa;currency_name VARCHAR(50)&#xa;currency_symbol VARCHAR(10)" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+                    <mxGeometry x="520" y="40" width="240" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="usuario" value="USUARIO&#xa;---------------------------&#xa;PK user_id INT&#xa;nombre VARCHAR(100)&#xa;correo VARCHAR(100) UNIQUE&#xa;contrasenna VARCHAR(100)&#xa;saldo DECIMAL(12,2)&#xa;FK currency_id INT" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+                    <mxGeometry x="200" y="40" width="280" height="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="transaccion" value="TRANSACCION&#xa;---------------------------&#xa;PK transaction_id INT&#xa;FK sender_user_id INT&#xa;FK receiver_user_id INT&#xa;FK currency_id INT&#xa;importe DECIMAL(12,2)&#xa;transaction_date DATETIME" style="shape=rectangle;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+                    <mxGeometry x="200" y="280" width="320" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel1" style="endArrow=block;strokeWidth=2;" edge="1" parent="1" source="usuario" target="moneda">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel2" style="endArrow=block;strokeWidth=2;" edge="1" parent="1" source="transaccion" target="usuario">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel3" style="endArrow=block;strokeWidth=2;" edge="1" parent="1" source="transaccion" target="moneda">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
